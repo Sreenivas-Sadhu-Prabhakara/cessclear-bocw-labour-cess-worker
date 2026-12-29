@@ -166,8 +166,16 @@ func (r *Register) Check() error {
 		if e.Kind != KindWorker && !(e.Kind == KindWithdraw && e.Project == "") && !ids[e.Project] {
 			return fmt.Errorf("entry #%d belongs to no known project", e.Seq)
 		}
-		if (e.Supersedes != 0 && (e.Supersedes >= e.Seq || r.Entries[e.Supersedes-1].Kind != e.Kind)) || e.Target >= e.Seq {
+		if e.Supersedes < 0 || e.Target < 0 || (e.Supersedes != 0 && (e.Supersedes >= e.Seq || r.Entries[e.Supersedes-1].Kind != e.Kind)) || e.Target >= e.Seq {
 			return fmt.Errorf("entry #%d points at an entry that is not before it, or of another kind", e.Seq)
+		}
+		if (e.Kind == KindFacts && e.Facts == nil) || (e.Kind == KindWorker && e.Worker == nil) {
+			return fmt.Errorf("entry #%d has lost its details", e.Seq)
+		}
+		for _, a := range []int64{e.Amount, e.Cost, e.Land, e.Compensation, e.Excluded} {
+			if a < 0 || a > MaxAmount {
+				return fmt.Errorf("entry #%d holds an amount out of range", e.Seq)
+			}
 		}
 	}
 	return r.Figures.Validate()

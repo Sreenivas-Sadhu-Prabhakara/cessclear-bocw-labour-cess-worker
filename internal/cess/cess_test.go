@@ -206,6 +206,10 @@ func TestClientDeductionShortAndUnproven(t *testing.T) {
 	if pos.Bills[1].Flags[0].Level != "bad" {
 		t.Fatal("a bill with no deduction is not flagged")
 	}
+	// Review: with no self-assessment (the deducted route needs none) the due must not tell the user to revise one.
+	if len(pos.Dues) != 1 || strings.Contains(pos.Dues[0].Label, "self-assessment") {
+		t.Fatalf("deducted-route due is labelled as above a self-assessment: %+v", pos.Dues)
+	}
 	if pos.NoProof != rupees(12_000) || !hasNote(pos.Notes, "no proof yet") {
 		t.Fatal("an unproven deduction is not flagged")
 	}
@@ -520,5 +524,18 @@ func TestWorkerCorrectionKeepsAadhaarAndWithdrawalReloads(t *testing.T) {
 	}
 	if err := r.Check(); err != nil {
 		t.Fatalf("a register with a worker withdrawal fails its own load check: %v", err)
+	}
+}
+
+// Review: s. 2(6) reaches the own residence of "an individual or group of
+// individuals"; the note said only "an individual's".
+func TestOwnResidenceNoteNamesAGroup(t *testing.T) {
+	r := confirmed()
+	p, _ := r.AddProject(Project{Name: "Home"})
+	must(t, r, Entry{Kind: KindFacts, Project: p.ID, Facts: &Facts{Commenced: MustParseDate("2026-04-01"), Route: RouteAdvance, OwnResidence: true}})
+	must(t, r, Entry{Kind: KindEstimate, Project: p.ID, Cost: rupees(45_00_000), DueOn: MustParseDate("2026-04-01")})
+	pos, _ := r.Position(p.ID, today)
+	if !hasNote(pos.Scope, "individual or group of individuals") {
+		t.Fatalf("own-residence note: %+v", pos.Scope)
 	}
 }

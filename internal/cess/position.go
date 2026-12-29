@@ -265,6 +265,8 @@ func (r *Register) Position(id string, asOf Date) (Position, error) {
 			d.Label, d.DueOn, d.InterestBP = fmt.Sprintf("Balance under assessment order %s", p.Order.Ref), p.Order.DueOn, p.Order.InterestBP
 		case !p.Completed.Zero():
 			d.Label, d.DueOn = fmt.Sprintf("Cess above the self-assessment, due within %d days of completion (s. 103(1))", fig.FinalPayDays), AddDays(p.Completed, fig.FinalPayDays)
+		case p.Assessed == 0:
+			d.Label = "Cess on billed work: not dated until the work is completed or an assessment order fixes a date"
 		default:
 			d.Label = "Cess on billed work above your self-assessment: not dated until you revise the self-assessment or the work is completed"
 		}
@@ -405,11 +407,11 @@ func (r *Register) notes(p *Position) {
 			}
 			switch {
 			case cost == 0:
-				scope("warn", "Marked as an individual's own residence, but no estimated cost is recorded, so the %s line in s. 2(6) cannot be checked.", FormatAmount(fig.OwnHomeLimit))
+				scope("warn", "Marked as the own residence of an individual or group of individuals, but no estimated cost is recorded, so the %s line in s. 2(6) cannot be checked.", FormatAmount(fig.OwnHomeLimit))
 			case cost <= fig.OwnHomeLimit:
-				scope("warn", "Marked as an individual's own residence, with an estimated cost (land left out) of %s, not over %s. Section 2(6) leaves such work out of \"building or other construction work\". Confirm with the assessing officer; the State may have notified a different amount.", FormatAmount(cost), FormatAmount(fig.OwnHomeLimit))
+				scope("warn", "Marked as the own residence of an individual or group of individuals, with an estimated cost (land left out) of %s, not over %s. Section 2(6) leaves such work out of \"building or other construction work\". Confirm with the assessing officer; the State may have notified a different amount.", FormatAmount(cost), FormatAmount(fig.OwnHomeLimit))
 			default:
-				scope("info", "Marked as an individual's own residence, but the estimated cost (land left out) of %s is over %s: the own-residence exclusion in s. 2(6) does not reach it.", FormatAmount(cost), FormatAmount(fig.OwnHomeLimit))
+				scope("info", "Marked as the own residence of an individual or group of individuals, but the estimated cost (land left out) of %s is over %s: the own-residence exclusion in s. 2(6) does not reach it.", FormatAmount(cost), FormatAmount(fig.OwnHomeLimit))
 			}
 		}
 		if f.FactoryOrMine {

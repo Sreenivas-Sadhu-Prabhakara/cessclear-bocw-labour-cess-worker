@@ -177,6 +177,11 @@ func TestDamagedDataFilesAreRefused(t *testing.T) {
 		"null":        "null",
 		"no lists":    "{}",
 		"resequenced": `{"figures":` + figuresJSON() + `,"projects":[{"id":"p1","name":"A"}],"entries":[{"seq":2,"project":"p1","kind":"bill","on":"2026-12-01","dueOn":""}]}`,
+		// Review: these opened (or crashed at start-up) instead of being refused.
+		"negative supersedes": `{"figures":` + figuresJSON() + `,"projects":[{"id":"p1","name":"A"}],"entries":[{"seq":1,"project":"p1","kind":"bill","on":"2026-12-01","dueOn":"","amount":100},{"seq":2,"project":"p1","kind":"bill","supersedes":-1,"on":"2026-12-01","dueOn":"","amount":100}]}`,
+		"facts missing":       `{"figures":` + figuresJSON() + `,"projects":[{"id":"p1","name":"A"}],"entries":[{"seq":1,"project":"p1","kind":"facts","on":"2026-12-01","dueOn":""}]}`,
+		"worker missing":      `{"figures":` + figuresJSON() + `,"projects":[],"entries":[{"seq":1,"kind":"worker","on":"2026-12-01","dueOn":""}]}`,
+		"negative amount":     `{"figures":` + figuresJSON() + `,"projects":[{"id":"p1","name":"A"}],"entries":[{"seq":1,"project":"p1","kind":"payment","how":"paid","on":"2026-12-01","dueOn":"","amount":-500000}]}`,
 	} {
 		path := filepath.Join(t.TempDir(), "register.json")
 		if err := os.WriteFile(path, []byte(content), 0o600); err != nil {
@@ -212,4 +217,40 @@ func figuresJSON() string {
 func mustJSON(v any) string {
 	raw, _ := json.Marshal(v)
 	return string(raw)
+}
+
+// Review: an order typed with its amount left empty read as an order for ₹0,
+// which wiped every due and its interest and called the payments "paid in excess".
+func TestOrderWithEmptyAmountIsRefused(t *testing.T) {
+	s, _ := newTestServer(t)
+	ok(t, s, "PUT", "/api/figures", figuresBody)
+	id := ok(t, s, "POST", "/api/project", `{"name":"Villa C"}`)["id"].(string)
+	ok(t, s, "POST", "/api/entry", `{"kind":"facts","project":"`+id+`","facts":{"commenced":"2026-06-01","route":"advance"}}`)
+	ok(t, s, "POST", "/api/entry", `{"kind":"estimate","project":"`+id+`","cost":"2,00,00,000","dueOn":"2026-06-30","engineer":"CE"}`)
+	ok(t, s, "POST", "/api/entry", `{"kind":"payment","project":"`+id+`","how":"paid","on":"2026-06-30","amount":"1,50,000","ref":"C1"}`)
+	for _, amt := range []string{"", "  "} {
+		code, out := call(t, s, "POST", "/api/entry", `{"kind":"order","project":"`+id+`","ref":"ORD/1","on":"2026-12-20","dueOn":"2027-01-15","amount":"`+amt+`"}`)
+		if code != 400 || !strings.Contains(out["error"].(string), "total cess assessed") {
+			t.Fatalf("amount %q: %d %v", amt, code, out)
+		}
+	}
+	pos := ok(t, s, "GET", "/api/project?id="+id, "")["position"].(map[string]any)
+	// 1% of 2 crore = 2,00,000; 50,000 open from 30 Jun to 29 Dec = 6 months at 1% = 3,000.
+	if pos["liability"].(float64) != 20000000 || pos["balance"].(float64) != 5000000 || pos["interest"].(float64) != 300000 {
+		t.Fatalf("liability %v balance %v interest %v", pos["liability"], pos["balance"], pos["interest"])
+	}
+	// A nil order typed as 0 is still possible.
+	ok(t, s, "POST", "/api/entry", `{"kind":"order","project":"`+id+`","ref":"ORD/1","on":"2026-12-20","dueOn":"2027-01-15","amount":"0"}`)
+}
+
+// Review: the tool adds bills up, so the bill amount must ask for this bill's
+// value alone; an RA bill's up-to-date value typed there counts earlier bills again.
+func TestBillAmountAsksForThisBillOnly(t *testing.T) {
+	raw, err := webFiles.ReadFile("web/index.html")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(raw), "this bill only, not the up-to-date total") {
+		t.Fatal("the bill amount label does not say to enter this bill's value only")
+	}
 }

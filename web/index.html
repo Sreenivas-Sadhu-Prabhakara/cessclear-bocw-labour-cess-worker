@@ -132,7 +132,7 @@
         <div class="field"><label for="f-workers">Most workers on any day <span class="hint">in the past 12 months</span></label><div class="inp"><input type="text" id="f-workers" inputmode="numeric"></div></div>
       </div>
       <div class="checks">
-        <label><input type="checkbox" id="f-own"> An individual's own residence</label>
+        <label><input type="checkbox" id="f-own"> Own residence of an individual or a group of individuals</label>
         <label><input type="checkbox" id="f-factory"> Related to a factory or mine</label>
       </div>
       <p class="hint">These two, and fewer than ten workers, are what section 2(6) of the Code leaves out of "building or other construction work". The tool shows the rule beside your figures; it never decides that a work is outside the cess.</p>
@@ -169,13 +169,13 @@
       <div class="row3">
         <div class="field"><label for="b-ref">Bill number</label><div class="inp"><input type="text" id="b-ref" placeholder="e.g. RA-4" autocomplete="off"></div></div>
         <div class="field"><label for="b-on">Bill date</label><div class="inp"><input type="date" id="b-on"></div></div>
-        <div class="field"><label for="b-gross">Value of work in this bill</label><div class="inp"><input type="text" id="b-gross" inputmode="decimal" placeholder="e.g. 18,50,000"></div></div>
+        <div class="field"><label for="b-gross">Value of work in this bill <span class="hint">this bill only, not the up-to-date total</span></label><div class="inp"><input type="text" id="b-gross" inputmode="decimal" placeholder="e.g. 18,50,000"></div></div>
       </div>
       <div class="row2">
         <div class="field"><label for="b-excluded">Land or employee compensation inside it <span class="hint">left out; usually 0</span></label><div class="inp"><input type="text" id="b-excluded" inputmode="decimal" placeholder="0"></div></div>
         <div class="field"><label for="b-note">Note <span class="hint">optional</span></label><div class="inp"><input type="text" id="b-note"></div></div>
       </div>
-      <p class="hint">Enter the value of work as the bill states it. The tool takes no view on whether GST belongs in the cost of construction: ask your chartered engineer, and enter the figure they certify.</p>
+      <p class="hint">Enter the value of work in this bill alone. A running-account bill also prints the value of work up to date: entering that figure counts the earlier bills again, because the tool adds the bills up itself. The tool takes no view on whether GST belongs in the cost of construction: ask your chartered engineer, and enter the figure they certify.</p>
     </div>
 
     <div class="kindform" data-kind="payment" hidden>

@@ -330,6 +330,10 @@ func (in entryIn) parse() (cess.Entry, error) {
 	out := cess.Entry{Kind: cess.Kind(in.Kind), Project: in.Project, Supersedes: in.Supersedes, Target: in.Target,
 		Ref: in.Ref, Note: in.Note, RatesBasis: in.RatesBasis, Engineer: in.Engineer, How: in.How, Form: in.Form}
 	var err error
+	// An empty box would read as an order for ₹0 and wipe out every due; a nil order must be typed as 0.
+	if out.Kind == cess.KindOrder && strings.TrimSpace(in.Amount) == "" {
+		return out, errors.New("give the total cess assessed in the order (type 0 only if the order assesses no cess)")
+	}
 	if out.On, err = cess.ParseDate(in.On); err != nil {
 		return out, err
 	}
