@@ -1,0 +1,15 @@
+# the built binary
+/cessclear-bocw-labour-cess-worker
+/cessclear-bocw-labour-cess-worker.exe
+
+# the register: workers' Aadhaar numbers and wages, never commit it
+*-data.json
+*-data.json.tmp-*
+cessclear-backup-*.json
+
+.tmp/
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/

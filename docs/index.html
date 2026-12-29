@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>CessClear — Construction Welfare Cess &amp; Worker Register · Open MSME</title>
+<meta name="description" content="A free, offline tool for Indian contractors and developers that works out the 1% construction workers' welfare cess on the self-assessed cost and each running bill, tracks payments, client deductions, interest and filing dates, and keeps the worker register for State Board registration.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> CessClear <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Construction · India</p>
+    <h1>Construction workers' welfare cess and worker register</h1>
+    <p class="lede">The 1% cess on construction is widely misread. Contractors under-pay it, pay it late, never enrol their workers with the State Board, and later face notices and interest. CessClear works the cess out on your own machine, keeps every payment and deduction, says what falls due when, and prints the working sheets.</p>
+    <div class="who">
+      <span class="pill">Contractors, developers and PMCs</span>
+      <span class="pill reg">Code on Social Security 2020 · SS (Central) Rules 2026</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>The law changed in November 2025</h2>
+    <p>The Building and Other Construction Workers (BOCW) Act 1996 and the BOCW Welfare Cess Act 1996 were repealed when the four Labour Codes came into force on 21 November 2025. The cess now sits in sections 100 to 105 of the <strong>Code on Social Security, 2020</strong>, and worker registration in section 106. The central rules, the <strong>Social Security (Central) Rules, 2026</strong>, put the cess procedure in rules 41 to 44 and replace the 1998 forms with Forms XV to XIX. The rate is still 1% of the cost of construction. CessClear uses the new names, and marks work begun before 21 November 2025, when the old Acts still applied.</p>
+
+    <h2>What it does</h2>
+    <div class="featgrid">
+      <div class="feat"><h3>Works out the cess</h3><p>On each self-assessment: the rate times the cost of construction less land and employee compensation (s. 100). On each running bill as well, and it warns when billed work passes your self-assessment.</p></div>
+      <div class="feat"><h3>Both routes</h3><p>Paid in advance on a self-assessment certified by a chartered engineer (rule 41(2)(a)), or deducted from bills by a government or PSU client (rule 41(2)(d)). Short deductions and missing deposit proofs are named.</p></div>
+      <div class="feat"><h3>Interest, honestly</h3><p>1% per month or part of a month from each due date you record (rule 42(2)). Cess with no due date yet is shown as <em>not dated</em>, never as interest-free.</p></div>
+      <div class="feat"><h3>Due dates</h3><p>Form XV within 60 days of commencement or first payment, Form XVII after a stoppage, Form XVIII and the final cess within 60 days of completion, the client's 30-day deposit, the 90-day appeal window.</p></div>
+      <div class="feat"><h3>Worker register</h3><p>Name, trade, Aadhaar (check digit verified, shown masked), date of birth and wage, with each s. 106 condition worked out: 18 or over, under 60, 90 days of building work in the past 12 months.</p></div>
+      <div class="feat"><h3>Working sheets</h3><p>Forms XV, XVI, XVII and XVIII laid out item by item as printed in the central rules, a payment worksheet and a worker registration sheet, ready to print or save as PDF.</p></div>
+    </div>
+
+    <h2>Who it's for</h2>
+    <p>Civil contractors, developers and project management consultants in India engaging construction labour. Related Open MSME tools: <strong>RAbill</strong> builds the running-account bills whose values you enter here, <strong>MusterSite</strong> keeps attendance and wages, and <strong>SubLedger</strong> tracks your sub-contractors.</p>
+
+    <h2>The figures, and why you must confirm them</h2>
+    <p>The defaults are the central figures, read from the Gazette text of the Code and the central rules. Those rules bind central-sphere work only. Most work follows its State's rules, which may use other form numbers, periods or an interest rate, and many States are still making theirs. So you choose your State, check each figure, and confirm. Until you do, CessClear will not record any cess, and every sheet is stamped DRAFT. If you later change a figure, the entries already worked at the old one are named, so none is left quietly counted at the old rate.</p>
+
+    <h2>A worked example (made up)</h2>
+    <p>Every name and number here is invented, to show the arithmetic. It is the case checked by hand in a real browser before release. A G+4 building starts on 1 September 2026, expected to take 14 months, with cess paid in advance.</p>
+    <pre tabindex="0">Self-assessment (whole project), due 1 Sep 2026
+  Total estimated cost          ₹2,40,00,000.00
+  less cost of land               ₹60,00,000.00
+  less employee compensation       ₹1,25,000.00
+  Cost of construction          ₹1,78,75,000.00
+  Cess at 1%                       ₹1,78,750.00
+
+Paid 25 Aug 2026   ₹1,00,000.00   on time               interest ₹0.00
+Paid 15 Oct 2026     ₹50,000.00   1 month 14 days late  = 2 months x 1% = ₹1,000.00
+Open on 29 Dec 2026  ₹28,750.00   3 months 28 days late = 4 months x 1% = ₹1,150.00
+                                                   Interest so far  ₹2,150.00
+
+Running bills: RA-1 ₹95,00,000.00 + RA-2 ₹1,00,00,000.00 = ₹1,95,00,000.00
+  Cess on billed work at 1%        ₹1,95,000.00
+  That is ₹16,250.00 more than the self-assessment: revise it.
+  The extra has no due date until you do, or until completion + 60 days,
+  so its interest is shown as "not worked out", not as nil.
+
+Form XV due: 25 Aug 2026 (first payment, before commencement) + 60 days = 24 Oct 2026</pre>
+
+    <h2>Install &amp; run</h2>
+    <p>One binary, nothing outside the Go standard library. With Go 1.25 or later:</p>
+    <pre tabindex="0">go build -o cessclear-bocw-labour-cess-worker .
+./cessclear-bocw-labour-cess-worker
+# then open http://127.0.0.1:8080/
+
+# another port or data file
+./cessclear-bocw-labour-cess-worker -addr 127.0.0.1:8137 -data ~/cessclear.json
+
+# the tests
+go test ./...</pre>
+
+    <h2>What it stores, and who can read it</h2>
+    <p>One JSON file, at the path given by <code>-data</code>, printed at start-up and shown in the interface. It holds your projects, payments and the worker register, including <strong>Aadhaar numbers, dates of birth and wages</strong>. It is written readable by your own user account only, so anyone who can sign in as you, or an administrator of the computer, can read it, as can anyone who gets a backup copy. Aadhaar numbers are masked everywhere in the interface except a worker's registration sheet. An empty, cut-off or unreadable file is refused at start-up, never opened as an empty register. The tool binds to the loopback address and makes <strong>no outbound network call of any kind</strong>.</p>
+
+    <h2>The register is append-only</h2>
+    <p>No entry is edited or deleted. A correction is a new entry that replaces the old one, and a mistake is withdrawn by a new entry with a reason. Both stay in the history, with the date you gave for the event and the time it was typed, shown separately. Every total is worked out by replaying the entries, so a payment recorded late gives the same answer as one recorded in date order. There is no hash chain, so the tool does not claim the file is tamper-evident.</p>
+
+    <div class="note">
+      <p><strong>Scope and accuracy.</strong> CessClear knows only what you type into it. It does not decide whether your work is outside the cess: where section 2(6) of the Code might leave it out (fewer than ten workers, an individual's own home up to ₹50 lakh, work related to a factory or mine), it shows the rule beside your figures and tells you to confirm with the assessing officer. It does not file anything, pay anything, or register anyone. The Form XV to XVIII sheets follow the item lists in the central rules; the payment worksheet and the worker registration sheet are this tool's own layout. Your State's forms may differ. The assessing officer's order decides the cess and the interest. This is not legal advice.</p>
+    </div>
+
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>CessClear · part of Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

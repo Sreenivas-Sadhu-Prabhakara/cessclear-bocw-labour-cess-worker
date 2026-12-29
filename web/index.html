@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>CessClear — Construction Welfare Cess &amp; Worker Register · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> CessClear <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your register is stored"></span>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Construction · India</p>
+    <h1>Construction workers' welfare cess and worker register</h1>
+    <p class="lede">Work out the 1% cess on your self-assessed cost and on each running bill, with land and employee compensation left out. Keep every payment and client deduction, the interest on anything late, the filing dates, and the register of workers to enrol with the State Board.</p>
+    <div class="who">
+      <span class="pill">Contractors, developers and PMCs</span>
+      <span class="pill reg">Code on Social Security 2020, ss. 100–106 · SS (Central) Rules 2026, rr. 41–44</span>
+      <span class="pill">Runs on your machine</span>
+    </div>
+  </section>
+
+  <p class="draft" id="draft-banner" hidden><span class="stamp">DRAFT</span> <span id="draft-text"></span></p>
+
+  <div class="siteline">
+    <div class="field">
+      <label for="asof">As of <span class="hint">leave empty for today, or look ahead</span></label>
+      <div class="inp"><input type="date" id="asof"></div>
+    </div>
+  </div>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="alerts" aria-pressed="true">Due dates</button>
+    <button type="button" data-tab="project" aria-pressed="false">Projects</button>
+    <button type="button" data-tab="record" aria-pressed="false">Record</button>
+    <button type="button" data-tab="workers" aria-pressed="false">Workers</button>
+    <button type="button" data-tab="sheets" aria-pressed="false">Worksheets</button>
+    <button type="button" data-tab="figures" aria-pressed="false">Figures</button>
+    <button type="button" data-tab="settings" aria-pressed="false">Employer &amp; data</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- due dates -->
+  <section class="card panel" id="panel-alerts">
+    <h2>What falls due, across every project</h2>
+    <div id="alert-counts"></div>
+    <div id="alert-list"></div>
+    <p class="note">Worked out only from what you recorded. A date whose starting point is not recorded is listed as <strong>not dated</strong>, never left out. The periods come from the Figures tab; the central ones are the defaults, and your State's rules may differ.</p>
+  </section>
+
+  <!-- projects -->
+  <section class="card panel" id="panel-project" hidden>
+    <h2>Project cess position</h2>
+    <div class="field">
+      <label for="project-pick">Project</label>
+      <select id="project-pick" class="project-select"></select>
+    </div>
+    <div id="project-body"></div>
+    <details class="assumptions newproject" id="new-project">
+      <summary>Add a project</summary>
+      <div class="row3">
+        <div class="field"><label for="np-name">Project name</label><div class="inp"><input type="text" id="np-name" placeholder="as on the approval or work order"></div></div>
+        <div class="field"><label for="np-site">Site address or location</label><div class="inp"><input type="text" id="np-site"></div></div>
+        <div class="field"><label for="np-client">Client <span class="hint">optional</span></label><div class="inp"><input type="text" id="np-client"></div></div>
+      </div>
+      <div class="btnrow"><button type="button" class="btn primary" id="np-save">Add the project</button></div>
+      <p class="hint">Then record its facts on the Record tab: when it commenced and how the cess is collected.</p>
+    </details>
+  </section>
+
+  <!-- record -->
+  <section class="card panel" id="panel-record" hidden>
+    <h2>Record what happened</h2>
+    <p class="hint">Entries are never edited or deleted. A correction is a new entry that replaces the old one; both stay in the history. Use the Correct button in a project's history to correct one.</p>
+    <div class="correcting" id="correcting" hidden>
+      <span id="correcting-text"></span>
+      <button type="button" class="btn ghost small" id="correct-cancel">Cancel the correction</button>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="rec-project">Project</label>
+        <select id="rec-project" class="project-select"></select>
+      </div>
+      <div class="field">
+        <label for="rec-kind">What to record</label>
+        <select id="rec-kind">
+          <option value="facts">Facts of the work: commencement, route, workers</option>
+          <option value="estimate">A self-assessment of cost (Form XVI basis)</option>
+          <option value="bill">A running bill</option>
+          <option value="payment">A payment, a client deduction, or interest paid</option>
+          <option value="proof">The client's proof that deducted cess reached the Board</option>
+          <option value="stoppage">The work was stopped or reduced</option>
+          <option value="completion">The work was completed</option>
+          <option value="order">An assessment order was received</option>
+          <option value="filed">A form was filed</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="kindform" data-kind="facts">
+      <div class="row3">
+        <div class="field"><label for="f-commenced">Commenced on <span class="hint">or the planned date</span></label><div class="inp"><input type="date" id="f-commenced"></div></div>
+        <div class="field"><label for="f-duration">Expected duration <span class="hint">months</span></label><div class="inp"><input type="text" id="f-duration" inputmode="numeric" placeholder="e.g. 18"></div></div>
+        <div class="field"><label for="f-route">How the cess is collected</label>
+          <select id="f-route">
+            <option value="">Choose</option>
+            <option value="advance">I pay it in advance on a self-assessment</option>
+            <option value="deducted">A government or PSU client deducts it from my bills</option>
+          </select>
+        </div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="f-nature">Nature of the work</label><div class="inp"><input type="text" id="f-nature" placeholder="e.g. G+4 residential building"></div></div>
+        <div class="field"><label for="f-area">Area of construction <span class="hint">with its unit</span></label><div class="inp"><input type="text" id="f-area" placeholder="e.g. 4,200 sq m"></div></div>
+        <div class="field"><label for="f-workers">Most workers on any day <span class="hint">in the past 12 months</span></label><div class="inp"><input type="text" id="f-workers" inputmode="numeric"></div></div>
+      </div>
+      <div class="checks">
+        <label><input type="checkbox" id="f-own"> An individual's own residence</label>
+        <label><input type="checkbox" id="f-factory"> Related to a factory or mine</label>
+      </div>
+      <p class="hint">These two, and fewer than ten workers, are what section 2(6) of the Code leaves out of "building or other construction work". The tool shows the rule beside your figures; it never decides that a work is outside the cess.</p>
+    </div>
+
+    <div class="kindform" data-kind="estimate" hidden>
+      <div class="row3">
+        <div class="field"><label for="e-year">Covers</label>
+          <select id="e-year">
+            <option value="0">The whole project</option>
+            <option value="1">Year 1 from commencement</option>
+            <option value="2">Year 2</option>
+            <option value="3">Year 3</option>
+            <option value="4">Year 4</option>
+            <option value="5">Year 5</option>
+          </select>
+        </div>
+        <div class="field"><label for="e-cost">Total estimated cost of construction</label><div class="inp"><input type="text" id="e-cost" inputmode="decimal" placeholder="e.g. 2,40,00,000"></div></div>
+        <div class="field"><label for="e-due">Cess due on <span class="hint">advance: at approval or before work begins</span></label><div class="inp"><input type="date" id="e-due"></div></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="e-land">Cost of land in that total <span class="hint">left out</span></label><div class="inp"><input type="text" id="e-land" inputmode="decimal" placeholder="0 if not included"></div></div>
+        <div class="field"><label for="e-comp">Employee compensation in it <span class="hint">left out</span></label><div class="inp"><input type="text" id="e-comp" inputmode="decimal" placeholder="0 if none"></div></div>
+        <div class="field"><label for="e-on">Assessed on <span class="hint">optional</span></label><div class="inp"><input type="date" id="e-on"></div></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="e-rates">Rates used <span class="hint">PWD, CPWD, RERA or other schedule, and its year</span></label><div class="inp"><input type="text" id="e-rates"></div></div>
+        <div class="field"><label for="e-engineer">Chartered engineer <span class="hint">name and registration number</span></label><div class="inp"><input type="text" id="e-engineer"></div></div>
+      </div>
+      <p class="hint">The cess is worked out when you record it: the rate in your confirmed figures times the cost less land and compensation, rounded half up to the paisa.</p>
+    </div>
+
+    <div class="kindform" data-kind="bill" hidden>
+      <div class="row3">
+        <div class="field"><label for="b-ref">Bill number</label><div class="inp"><input type="text" id="b-ref" placeholder="e.g. RA-4" autocomplete="off"></div></div>
+        <div class="field"><label for="b-on">Bill date</label><div class="inp"><input type="date" id="b-on"></div></div>
+        <div class="field"><label for="b-gross">Value of work in this bill</label><div class="inp"><input type="text" id="b-gross" inputmode="decimal" placeholder="e.g. 18,50,000"></div></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="b-excluded">Land or employee compensation inside it <span class="hint">left out; usually 0</span></label><div class="inp"><input type="text" id="b-excluded" inputmode="decimal" placeholder="0"></div></div>
+        <div class="field"><label for="b-note">Note <span class="hint">optional</span></label><div class="inp"><input type="text" id="b-note"></div></div>
+      </div>
+      <p class="hint">Enter the value of work as the bill states it. The tool takes no view on whether GST belongs in the cost of construction: ask your chartered engineer, and enter the figure they certify.</p>
+    </div>
+
+    <div class="kindform" data-kind="payment" hidden>
+      <div class="row3">
+        <div class="field"><label for="pay-how">What it was</label>
+          <select id="pay-how">
+            <option value="paid">Cess I paid to the Board, cess collector or local authority</option>
+            <option value="deducted">Cess the client deducted from a bill</option>
+            <option value="interest">Interest on late cess</option>
+          </select>
+        </div>
+        <div class="field"><label for="pay-on">Date <span class="hint">for a deduction, the date the bill was paid</span></label><div class="inp"><input type="date" id="pay-on"></div></div>
+        <div class="field"><label for="pay-amount">Amount</label><div class="inp"><input type="text" id="pay-amount" inputmode="decimal"></div></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="pay-ref">Challan, receipt or payment advice number</label><div class="inp"><input type="text" id="pay-ref"></div></div>
+        <div class="field" id="pay-bill-field" hidden><label for="pay-bill">Deducted from bill</label><select id="pay-bill"></select></div>
+      </div>
+    </div>
+
+    <div class="kindform" data-kind="proof" hidden>
+      <div class="row3">
+        <div class="field"><label for="pr-target">Deduction</label><select id="pr-target"></select></div>
+        <div class="field"><label for="pr-on">Deposited with the Board on</label><div class="inp"><input type="date" id="pr-on"></div></div>
+        <div class="field"><label for="pr-ref">Board receipt or reference</label><div class="inp"><input type="text" id="pr-ref"></div></div>
+      </div>
+    </div>
+
+    <div class="kindform" data-kind="stoppage" hidden>
+      <div class="row2">
+        <div class="field"><label for="st-on">Stopped or reduced on</label><div class="inp"><input type="date" id="st-on"></div></div>
+        <div class="field"><label for="st-note">What stopped or was reduced</label><div class="inp"><input type="text" id="st-note"></div></div>
+      </div>
+    </div>
+
+    <div class="kindform" data-kind="completion" hidden>
+      <div class="row2">
+        <div class="field"><label for="c-on">Completed on</label><div class="inp"><input type="date" id="c-on"></div></div>
+        <div class="field"><label for="c-note">Certificate reference <span class="hint">optional</span></label><div class="inp"><input type="text" id="c-note"></div></div>
+      </div>
+    </div>
+
+    <div class="kindform" data-kind="order" hidden>
+      <div class="row2">
+        <div class="field"><label for="o-ref">Order number</label><div class="inp"><input type="text" id="o-ref"></div></div>
+        <div class="field"><label for="o-on">Received on</label><div class="inp"><input type="date" id="o-on"></div></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="o-amount">Total cess assessed in the order</label><div class="inp"><input type="text" id="o-amount" inputmode="decimal"></div></div>
+        <div class="field"><label for="o-due">Pay by <span class="hint">the date in the order</span></label><div class="inp"><input type="date" id="o-due"></div></div>
+      </div>
+    </div>
+
+    <div class="kindform" data-kind="filed" hidden>
+      <div class="row3">
+        <div class="field"><label for="fl-form">Form</label><select id="fl-form"></select></div>
+        <div class="field"><label for="fl-on">Filed on</label><div class="inp"><input type="date" id="fl-on"></div></div>
+        <div class="field"><label for="fl-ref">Acknowledgement <span class="hint">optional</span></label><div class="inp"><input type="text" id="fl-ref"></div></div>
+      </div>
+    </div>
+
+    <div class="btnrow"><button type="button" class="btn primary" id="rec-save">Record it</button></div>
+  </section>
+
+  <!-- workers -->
+  <section class="card panel" id="panel-workers" hidden>
+    <h2>Worker register</h2>
+    <p class="hint">For enrolling building workers with the State Building Workers' Welfare Board under section 106 of the Code. Attendance and wage registers live in <a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">MusterSite</a>, a separate Open MSME tool. Aadhaar numbers are shown masked here and in full only on a registration sheet.</p>
+    <div id="worker-list"></div>
+    <h3 class="sub" id="w-title">Add a worker</h3>
+    <div class="correcting" id="w-correcting" hidden>
+      <span id="w-correcting-text"></span>
+      <button type="button" class="btn ghost small" id="w-cancel">Cancel the correction</button>
+    </div>
+    <div class="row3">
+      <div class="field"><label for="w-name">Name <span class="hint">as on the Aadhaar card</span></label><div class="inp"><input type="text" id="w-name" autocomplete="off"></div></div>
+      <div class="field"><label for="w-trade">Trade</label><div class="inp"><input type="text" id="w-trade" placeholder="e.g. Mason, Bar bender"></div></div>
+      <div class="field"><label for="w-aadhaar">Aadhaar number</label><div class="inp"><input type="text" id="w-aadhaar" inputmode="numeric" autocomplete="off" placeholder="12 digits"></div></div>
+    </div>
+    <div class="row3">
+      <div class="field"><label for="w-born">Date of birth</label><div class="inp"><input type="date" id="w-born"></div></div>
+      <div class="field"><label for="w-wage">Daily wage</label><div class="inp"><input type="text" id="w-wage" inputmode="decimal" placeholder="e.g. 750"></div></div>
+      <div class="field"><label for="w-address">Address</label><div class="inp"><input type="text" id="w-address"></div></div>
+    </div>
+    <div class="row3">
+      <div class="field"><label for="w-days">Days of building work <span class="hint">in the 12 months before</span></label><div class="inp"><input type="text" id="w-days" inputmode="numeric"></div></div>
+      <div class="field"><label for="w-asof">Counted as on</label><div class="inp"><input type="date" id="w-asof"></div></div>
+      <div class="field"><label for="w-left">Left on <span class="hint">optional</span></label><div class="inp"><input type="date" id="w-left"></div></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="w-reg">Board registration number <span class="hint">once registered</span></label><div class="inp"><input type="text" id="w-reg"></div></div>
+      <div class="field"><label for="w-regon">Registered on</label><div class="inp"><input type="date" id="w-regon"></div></div>
+    </div>
+    <div class="btnrow"><button type="button" class="btn primary" id="w-save">Add to the register</button></div>
+  </section>
+
+  <!-- worksheets -->
+  <section class="card panel" id="panel-sheets" hidden>
+    <h2>Worksheets</h2>
+    <div class="row2 noprint">
+      <div class="field"><label for="ws-project">Project</label><select id="ws-project" class="project-select"></select></div>
+      <div class="field"><label for="ws-form">Sheet</label>
+        <select id="ws-form">
+          <option value="payment">Cess payment worksheet (challan preparation)</option>
+          <option value="XV">Form XV: information about the work</option>
+          <option value="XVI">Form XVI: self-assessment of cess</option>
+          <option value="XVII">Form XVII: stoppage or reduction</option>
+          <option value="XVIII">Form XVIII: completion return</option>
+          <option value="registration">Worker registration sheet</option>
+        </select>
+      </div>
+    </div>
+    <div class="field noprint" id="ws-worker-field" hidden><label for="ws-worker">Worker</label><select id="ws-worker"></select></div>
+    <div class="btnrow noprint"><button type="button" class="btn primary" id="ws-print">Print or save as PDF</button></div>
+    <article id="sheet" class="statement"></article>
+  </section>
+
+  <!-- figures -->
+  <section class="card panel" id="panel-figures" hidden>
+    <h2>The figures this tool works with</h2>
+    <p class="hint">The defaults are the central ones, read from the Gazette text of the Social Security (Central) Rules, 2026 and the Code. Those rules bind central-sphere work; most work follows its State's rules, which may differ. Check each figure for your State, then confirm. Until you do, cess cannot be recorded and every sheet says DRAFT.</p>
+    <div class="row3">
+      <div class="field"><label for="fg-state">State or Union Territory</label><select id="fg-state"></select></div>
+      <div class="field"><label for="fg-cess">Cess rate <span class="hint">% of cost of construction</span></label><div class="inp has-suf"><input type="text" id="fg-cess" inputmode="decimal"><span class="suf">%</span></div></div>
+      <div class="field"><label for="fg-interest">Interest <span class="hint">% per month or part</span></label><div class="inp has-suf"><input type="text" id="fg-interest" inputmode="decimal"><span class="suf">%</span></div></div>
+    </div>
+    <div class="row3">
+      <div class="field"><label for="fg-xv">Form XV within <span class="hint">days</span></label><div class="inp"><input type="text" id="fg-xv" inputmode="numeric"></div></div>
+      <div class="field"><label for="fg-xvii">Form XVII within <span class="hint">days of stoppage</span></label><div class="inp"><input type="text" id="fg-xvii" inputmode="numeric"></div></div>
+      <div class="field"><label for="fg-xviii">Form XVIII within <span class="hint">days of completion</span></label><div class="inp"><input type="text" id="fg-xviii" inputmode="numeric"></div></div>
+    </div>
+    <div class="row3">
+      <div class="field"><label for="fg-final">Final cess within <span class="hint">days of completion</span></label><div class="inp"><input type="text" id="fg-final" inputmode="numeric"></div></div>
+      <div class="field"><label for="fg-deposit">Client deposits within <span class="hint">days of deducting</span></label><div class="inp"><input type="text" id="fg-deposit" inputmode="numeric"></div></div>
+      <div class="field"><label for="fg-appeal">Appeal within <span class="hint">days of the order</span></label><div class="inp"><input type="text" id="fg-appeal" inputmode="numeric"></div></div>
+    </div>
+    <div class="row3">
+      <div class="field"><label for="fg-scrutiny">Scrutiny above <span class="hint">self-assessed cess</span></label><div class="inp"><input type="text" id="fg-scrutiny" inputmode="decimal"></div></div>
+      <div class="field"><label for="fg-home">Own-residence line <span class="hint">total cost</span></label><div class="inp"><input type="text" id="fg-home" inputmode="decimal"></div></div>
+      <div class="field"><label for="fg-workers">Fewer workers than</label><div class="inp"><input type="text" id="fg-workers" inputmode="numeric"></div></div>
+    </div>
+    <h3 class="sub">Form names in your State</h3>
+    <div class="row3">
+      <div class="field"><label for="fg-fxv">Central Form XV</label><div class="inp"><input type="text" id="fg-fxv"></div></div>
+      <div class="field"><label for="fg-fxvi">Central Form XVI</label><div class="inp"><input type="text" id="fg-fxvi"></div></div>
+      <div class="field"><label for="fg-fxvii">Central Form XVII</label><div class="inp"><input type="text" id="fg-fxvii"></div></div>
+    </div>
+    <div class="row3">
+      <div class="field"><label for="fg-fxviii">Central Form XVIII</label><div class="inp"><input type="text" id="fg-fxviii"></div></div>
+      <div class="field"><label for="fg-fxix">Central Form XIX</label><div class="inp"><input type="text" id="fg-fxix"></div></div>
+      <div class="field"><label for="fg-alert">Look-ahead <span class="hint">days; this tool's own</span></label><div class="inp"><input type="text" id="fg-alert" inputmode="numeric"></div></div>
+    </div>
+    <div class="confirmbox">
+      <label class="checks"><input type="checkbox" id="fg-confirm"> I have checked every figure above against the rules that apply to my work in the State chosen</label>
+      <div class="field"><label for="fg-by">Your name</label><div class="inp"><input type="text" id="fg-by"></div></div>
+    </div>
+    <p class="hint" id="fg-status" aria-live="polite"></p>
+    <div class="btnrow"><button type="button" class="btn primary" id="fg-save">Save the figures</button>
+      <button type="button" class="btn ghost" id="fg-defaults">Put back the central defaults</button></div>
+    <h3 class="sub">Where the defaults come from</h3>
+    <div id="sources"></div>
+  </section>
+
+  <!-- employer and data -->
+  <section class="card panel" id="panel-settings" hidden>
+    <h2>Employer details and your data</h2>
+    <p class="hint">These head every worksheet.</p>
+    <div class="row2">
+      <div class="field"><label for="em-est">Establishment name</label><div class="inp"><input type="text" id="em-est"></div></div>
+      <div class="field"><label for="em-name">Employer's name</label><div class="inp"><input type="text" id="em-name"></div></div>
+    </div>
+    <div class="field"><label for="em-address">Address</label><div class="inp"><input type="text" id="em-address"></div></div>
+    <div class="row3">
+      <div class="field"><label for="em-auth">Authorised person and designation</label><div class="inp"><input type="text" id="em-auth"></div></div>
+      <div class="field"><label for="em-mobile">Mobile</label><div class="inp"><input type="text" id="em-mobile" inputmode="tel"></div></div>
+      <div class="field"><label for="em-email">E-mail</label><div class="inp"><input type="text" id="em-email" inputmode="email"></div></div>
+    </div>
+    <div class="btnrow"><button type="button" class="btn primary" id="em-save">Save employer details</button>
+      <a class="btn ghost" href="/api/backup.json" download>Download a backup copy</a></div>
+    <p class="note">Your register is one file on this computer: <span id="data-file-full" class="mono"></span>. It holds workers' Aadhaar numbers, dates of birth and wages. It is written readable by your own user account only, so anyone who can sign in as you, or an administrator of this computer, can read it, and so can anyone who gets the backup copy. Nothing is sent anywhere. Back it up by copying that file or the download above, and keep the copy as safe as the original.</p>
+    <p class="hint">Related Open MSME tools: RAbill builds the running-account bills whose values you enter here, MusterSite keeps attendance and wages, and SubLedger tracks your sub-contractors. Find them all from <a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>.</p>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>CessClear · part of Open MSME · MIT licensed · no data leaves this machine</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
